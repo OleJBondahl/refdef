@@ -59,13 +59,14 @@ and `tests/test_family_rules.py` in each compares it to the other's last release
   GATE: the tests of every option-taking function pass the option explicitly, and
   `tests/test_boundary.py` fails a module-level default that names a consumer; what counts as a
   convention is review, because a test cannot tell a convention from a fact.
-- **F7.** No paid standard is cited and no standard's wording is used; open sources are used
-  only with the credit block in `README.md`.
-  GATE: `tests/test_wording.py` fails a standards-body abbreviation followed by digits, an
-  edition year beside a table or scheme name, or a clause reference (the pattern list lives in
-  the test) anywhere under `src/`, `docs/`, `README.md` or
-  `CHANGELOG.md` outside the README credit block, and asserts the credit block names every
-  open source a `tables/` module header declares.
+- **F7.** No standard's wording, table or figure is used; open sources are used only with the
+  credit block in `README.md`. A compatibility claim may name a standard and its number
+  ("compatible with IEC 60617"); no clause, edition or content is cited.
+  GATE: `tests/test_wording.py` fails a standards-body abbreviation followed by digits unless its
+  sentence says "compatible with", and a clause reference or an edition year (the pattern list
+  lives in the test), anywhere under `src/`, `docs/`, `README.md` or `CHANGELOG.md` outside the
+  README credit block, and asserts the credit block names every open source a `tables/` module
+  header declares.
 - **F8.** The public surface is the names in `__all__` of the top level and of each door, read
   by `python -m <library> api`, and it changes only with the snapshot.
   GATE: `tests/test_surface.py` compares `python -m <library> api` to `docs/api-snapshot.txt`

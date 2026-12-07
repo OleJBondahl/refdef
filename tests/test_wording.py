@@ -14,6 +14,9 @@ YEAR = (
     r"|\b(?i:table|scheme)\s+[A-Za-z0-9.]{1,8}\s*[,(]\s*(?:19|20)\d\d\b(?!-)"
 )
 PATTERNS = tuple(re.compile(p) for p in (BODY, CLAUSE, YEAR))
+BODY_RE = PATTERNS[0]
+CLAIM = re.compile(r"compatible with", re.IGNORECASE)
+SENTENCE_END = re.compile(r"[.!?]\s|\n\s*\n")
 
 CREDIT_START = "<!-- credit:start -->"
 CREDIT_END = "<!-- credit:end -->"
@@ -72,6 +75,18 @@ def without_credit(readme: str) -> str:
     return head + rest.split(CREDIT_END)[1]
 
 
+def sentence_at(text: str, pos: int) -> str:
+    """The sentence around `pos`: from the previous stop to the next one."""
+    start = max((m.end() for m in SENTENCE_END.finditer(text, 0, pos)), default=0)
+    stop = SENTENCE_END.search(text, pos)
+    return text[start : stop.start() if stop else len(text)]
+
+
+def is_claim(pattern: re.Pattern[str], text: str, pos: int) -> bool:
+    """Whether a body-and-number hit sits in a sentence that says "compatible with"."""
+    return pattern is BODY_RE and CLAIM.search(sentence_at(text, pos)) is not None
+
+
 def scanned(root: Path) -> list[tuple[Path, str]]:
     """The (path, text) pairs F7 scans, with the README credit block removed."""
     paths = sorted((root / "src").rglob("*.py"))
@@ -89,6 +104,7 @@ def check_wording(root: Path = family.ROOT) -> None:
         for path, text in scanned(root)
         for pattern in PATTERNS
         for match in pattern.finditer(text)
+        if not is_claim(pattern, text, match.start())
     ]
     assert not found, "standard wording: " + "; ".join(found)
 
@@ -121,6 +137,18 @@ def test_pattern_samples():
         assert any(p.search(sample) for p in PATTERNS), sample
     for sample in MISSES:
         assert not any(p.search(sample) for p in PATTERNS), sample
+
+
+def test_compatibility_claim():
+    claim = "The text form is compatible with IEC 62424. No clause is cited."
+    hits = list(BODY_RE.finditer(claim))
+    assert hits
+    assert all(is_claim(BODY_RE, claim, m.start()) for m in hits)
+    for bare in ("See IEC 62424 for the form.", "Compatible with the form. See IEC 62424."):
+        hits = list(BODY_RE.finditer(bare))
+        assert hits
+        assert not any(is_claim(BODY_RE, bare, m.start()) for m in hits), bare
+    assert not is_claim(PATTERNS[1], "compatible with annex B", 0)
 
 
 def test_credit_block():
