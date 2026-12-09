@@ -38,6 +38,7 @@ stdout line is `site built: .site`. Each shared test guards one family rule:
   together, a docstring, a runnable guide block, a CHANGELOG line and its `docs/llms.txt` lines.
 - The identical test set listed in `scripts/family_files.txt` is copied byte for byte between the
   sibling repositories; `scripts/family_compare.py` checks it. Edit it in both or in neither.
+- Maintainers work on a feature branch, run `just ci`, and push main directly with no pull request; CONTRIBUTING.md binds outside contributors only. GitHub's "Bypassed rule violations" notice on that push is expected.
 
 ## Style
 
