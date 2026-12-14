@@ -1,8 +1,8 @@
 """Generate tests/corpus/render.txt from tests/corpus/strings.txt.
 
 Each output line holds four renders of the parsed string joined by TAB: plain, padded (W to 4
-digits), dotted and bare, each with the printed pin or name suffix. render.txt is generated once and
-reviewed by eye; the golden test in tests/test_render.py compares against it.
+digits), dotted and bare, each with the printed marking or name suffix. render.txt is generated
+once and reviewed by eye; the golden test in tests/test_render.py compares against it.
 """
 
 from pathlib import Path

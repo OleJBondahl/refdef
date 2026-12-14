@@ -14,33 +14,33 @@ def _stripped(text: object, banned: str) -> bool:
 
 @dataclass(frozen=True)
 class Terminal:
-    """A designation and the pins on it, printed `of:pin:pin`.
+    """A designation and the markings on it, printed `of:marking:marking`.
 
-    At least one pin; each is stripped, non-empty and without `:`. Pins are opaque text.
+    At least one marking; each is stripped, non-empty and without `:`. Markings are opaque text.
     """
 
     of: Designation
-    pins: tuple[str, ...]
+    markings: tuple[str, ...]
 
     def __post_init__(self) -> None:
-        """Validate the designation and the pins; every violation raises TypeError."""
+        """Validate the designation and the markings; every violation raises TypeError."""
         if not isinstance(self.of, Designation):
             msg = "of must be a Designation"
             raise TypeError(msg)
-        if not isinstance(self.pins, tuple) or not self.pins:
-            msg = "pins must be a non-empty tuple of str"
+        if not isinstance(self.markings, tuple) or not self.markings:
+            msg = "markings must be a non-empty tuple of str"
             raise TypeError(msg)
-        if not all(_stripped(pin, ":") for pin in self.pins):
-            msg = "each pin must be stripped, non-empty and without ':'"
+        if not all(_stripped(marking, ":") for marking in self.markings):
+            msg = "each marking must be stripped, non-empty and without ':'"
             raise TypeError(msg)
 
     def __str__(self) -> str:
         """The strict printed form."""
-        return ":".join((str(self.of), *self.pins))
+        return ":".join((str(self.of), *self.markings))
 
     def relative_to(self, root: Designation) -> Terminal:
-        """The terminal with its designation made relative to `root`; the pins are kept."""
-        return Terminal(self.of.relative_to(root), self.pins)
+        """The terminal with its designation made relative to `root`; the markings are kept."""
+        return Terminal(self.of.relative_to(root), self.markings)
 
 
 @dataclass(frozen=True)

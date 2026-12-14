@@ -37,9 +37,9 @@ TABLE = [
     ("-a<b", P, "", ("bad_label",)),
     ("-K1.2", P, "-K1-2", ("dot_level",)),
     ("=P1-.5", P, "=P1=5", ("empty_level", "dot_level")),
-    ("-K1:A:", P, "-K1:A", ("empty_pin",)),
+    ("-K1:A:", P, "-K1:A", ("empty_marking",)),
     ("-K1: A ", P, "-K1:A", ("whitespace",)),
-    ("-K1:", P, "-K1", ("empty_pin",)),
+    ("-K1:", P, "-K1", ("empty_marking",)),
     ("-K1;", P, "-K1", ("empty_name",)),
     ("-K1; X ", P, "-K1;X", ("whitespace",)),
     ("-K1&D1", P, "-K1", ("unsupported_suffix",)),
@@ -75,7 +75,7 @@ def test_table_covers_every_parse_code():
         "free_label",
         "bad_label",
         "dot_level",
-        "empty_pin",
+        "empty_marking",
         "empty_name",
         "unsupported_suffix",
     }
@@ -100,9 +100,9 @@ def test_signal_of():
     assert cast("Any", parse("<Plant>;SIG", bare=P).value).of == Designation(top="Plant")
 
 
-def test_terminal_pins():
-    """R4: pins are split on a colon and kept in order."""
-    assert cast("Any", parse("-K1:A:B", bare=P).value).pins == ("A", "B")
+def test_terminal_markings():
+    """R4: markings are split on a colon and kept in order."""
+    assert cast("Any", parse("-K1:A:B", bare=P).value).markings == ("A", "B")
 
 
 def test_longest_sign():

@@ -28,7 +28,7 @@ print(Designation.common(d("=A1+C1-K1"), d("-K1")))                          # -
 print(Designation.common() == Designation())                                 # True
 ```
 
-A `Terminal` and a `Signal` are made relative through their designation; pins and names are kept.
+A `Terminal` and a `Signal` are made relative through their designation; markings and names are kept.
 
 ```python
 from refdef import Aspect, Signal, Terminal, parse

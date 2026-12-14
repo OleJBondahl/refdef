@@ -73,9 +73,9 @@ def test_common_cases():
 
 
 def test_terminal_cases():
-    """R7: a Terminal's `of` is made relative and its pins are kept as given."""
-    pins = ("L1", "a b")
-    unit = Terminal(d("=U1=P1+ER-X1"), pins)
+    """R7: a Terminal's `of` is made relative and its markings are kept as given."""
+    markings = ("L1", "a b")
+    unit = Terminal(d("=U1=P1+ER-X1"), markings)
     assert str(unit.relative_to(ROOT)) == "=P1-X1:L1:a b"
     cable = Terminal(d("=U1-W1"), ("1",))
     assert str(cable.relative_to(ROOT)) == "-W1:1"
@@ -84,7 +84,7 @@ def test_terminal_cases():
     topped = Terminal(d("<S1>=U1-K1"), ("A1",))
     assert str(topped.relative_to(d("<S1>=U1"))) == "-K1:A1"
     assert str(topped.relative_to(d("=U1"))) == "<S1>-K1:A1"
-    assert Terminal(d("=U1"), ("1",)).relative_to(ROOT).pins == ("1",)
+    assert Terminal(d("=U1"), ("1",)).relative_to(ROOT).markings == ("1",)
 
 
 def test_signal_cases():

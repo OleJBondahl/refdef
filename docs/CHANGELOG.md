@@ -3,6 +3,10 @@
 This file holds one section per release of refdef, newest first.
 Every change to the public surface gets a line under Unreleased until the release is cut.
 
+## Unreleased
+
+- `Terminal.pins` is now `Terminal.markings`, and `IssueCode.EMPTY_PIN` is now `EMPTY_MARKING` (value `empty_marking`); the printed form `of:marking:marking` is unchanged.
+
 ## 0.4.0 (unreleased)
 
 - `NaturalKey`: the type `natural_key` returns (a tuple of the run keys and the raw text) instead of `tuple[Any, ...]`; keys compare and sort exactly as before.

@@ -1,6 +1,6 @@
 # Terminals and signals
 
-A `Terminal` is a designation and its pins; a `Signal` is a name on a designation, or alone. Pins
+A `Terminal` is a designation and its markings; a `Signal` is a name on a designation, or alone. Markings
 and names are opaque text: refdef never reads inside them.
 
 ```python
@@ -16,7 +16,7 @@ print(Signal(k1, "SYSTEM_CAN_L"))               # -K1;SYSTEM_CAN_L
 print(Signal(None, "ALARM"))                    # ;ALARM
 ```
 
-A terminal has at least one pin, and a signal on an empty designation is refused.
+A terminal has at least one marking, and a signal on an empty designation is refused.
 
 ```python
 from refdef import Designation, Signal

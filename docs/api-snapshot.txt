@@ -58,10 +58,10 @@ class Signal(of: 'Designation | None', name: 'str') -> 'None'
 
     The name is stripped and non-empty and may hold `: ; &`. It is opaque text.
 
-class Terminal(of: 'Designation', pins: 'tuple[str, ...]') -> 'None'
-    A designation and the pins on it, printed `of:pin:pin`.
+class Terminal(of: 'Designation', markings: 'tuple[str, ...]') -> 'None'
+    A designation and the markings on it, printed `of:marking:marking`.
 
-    At least one pin; each is stripped, non-empty and without `:`. Pins are opaque text.
+    At least one marking; each is stripped, non-empty and without `:`. Markings are opaque text.
 
 allocate(aspect: 'Aspect', code: 'str', taken: 'Collection[Level]', reserved: 'Collection[Level]' = (), *, first: 'int' = 1) -> 'int'
     The smallest number from `first` for which `Level(aspect, code, n)` is in neither collection.

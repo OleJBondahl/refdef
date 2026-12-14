@@ -28,11 +28,11 @@ def test_s18_two_levels_with_free_label_and_leading_zero():
     assert str(result.value) == "=CS-CV1"
 
 
-def test_s23_channel_text_is_terminal_with_pin():
-    """R2: `-KE1:DI03` parses to a Terminal whose pins are `("DI03",)`."""
+def test_s23_channel_text_is_terminal_with_marking():
+    """R2: `-KE1:DI03` parses to a Terminal whose markings are `("DI03",)`."""
     value = parse("-KE1:DI03", bare=P).value
     assert isinstance(value, Terminal)
-    assert value.pins == ("DI03",)
+    assert value.markings == ("DI03",)
 
 
 def test_s24_label_case_kept():
@@ -54,10 +54,10 @@ def test_s28_empty_text_gives_empty_issue_and_empty_designation():
     assert result.value == Designation()
 
 
-def test_s29_pins_keep_any_text_but_colon():
-    """R2: a pin may hold a trailing `-` or inner spaces: `OUT1-` and `A A 9` are whole pins."""
-    assert cast("Any", parse("-X1:OUT1-", bare=P).value).pins == ("OUT1-",)
-    assert cast("Any", parse("-K1:A A 9", bare=P).value).pins == ("A A 9",)
+def test_s29_markings_keep_any_text_but_colon():
+    """R2: a marking may hold a trailing `-` or inner spaces: `OUT1-` and `A A 9` are whole."""
+    assert cast("Any", parse("-X1:OUT1-", bare=P).value).markings == ("OUT1-",)
+    assert cast("Any", parse("-K1:A A 9", bare=P).value).markings == ("A A 9",)
 
 
 def test_s30_pad_option_zero_fills_number():

@@ -17,7 +17,7 @@ def _issue(issues: list[Issue], code: IssueCode, subject: str, message: str) -> 
 
 
 def _clean(text: str) -> str:
-    """Outer whitespace off a piece of text; pins and names reach this as plain `str`."""
+    """Outer whitespace off a piece of text; markings and names reach this as plain `str`."""
     return text.strip()
 
 
@@ -119,18 +119,18 @@ def _levels(head: str, bare: Aspect, issues: list[Issue]) -> tuple[Level, ...]:
     return tuple(levels)
 
 
-def _pins(rest: str, issues: list[Issue]) -> tuple[str, ...]:
-    """The pins of a terminal: split on `:`, strip each, drop the empty ones."""
-    pins = []
+def _markings(rest: str, issues: list[Issue]) -> tuple[str, ...]:
+    """The markings of a terminal: split on `:`, strip each, drop the empty ones."""
+    markings = []
     for raw in rest.split(":"):
-        pin = _clean(raw)
-        if pin != raw:
-            _issue(issues, IssueCode.WHITESPACE, raw, "outer whitespace of the pin removed")
-        if pin:
-            pins.append(pin)
+        marking = _clean(raw)
+        if marking != raw:
+            _issue(issues, IssueCode.WHITESPACE, raw, "outer whitespace of the marking removed")
+        if marking:
+            markings.append(marking)
         else:
-            _issue(issues, IssueCode.EMPTY_PIN, raw, "an empty pin; dropped")
-    return tuple(pins)
+            _issue(issues, IssueCode.EMPTY_MARKING, raw, "an empty marking; dropped")
+    return tuple(markings)
 
 
 def _signal(design: Designation, rest: str, issues: list[Issue]) -> Designation | Signal:
@@ -147,10 +147,10 @@ def _signal(design: Designation, rest: str, issues: list[Issue]) -> Designation 
 def _finish(
     design: Designation, sign: str, rest: str, issues: list[Issue]
 ) -> Designation | Terminal | Signal:
-    """Attach the suffix: pins make a terminal, a name a signal, `&` is dropped with an issue."""
+    """Attach the suffix: markings make a terminal, a name a signal; `&` is dropped (an issue)."""
     if sign == ":":
-        pins = _pins(rest, issues)
-        return Terminal(design, pins) if pins else design
+        markings = _markings(rest, issues)
+        return Terminal(design, markings) if markings else design
     if sign == ";":
         return _signal(design, rest, issues)
     if sign == "&":

@@ -8,7 +8,7 @@ from refdef import Aspect, Designation, Level, Signal, Terminal
 _ASPECTS = tuple(Aspect)
 _LABEL_CHARS = string.ascii_letters + string.digits + " _,/*!?()[]å Ø æ é ü ß 😀 日"
 _TOP_CHARS = _LABEL_CHARS + "<=-+%#."
-_PIN_CHARS = string.ascii_letters + string.digits + " ;&<>+-.=_/å😀"
+_MARKING_CHARS = string.ascii_letters + string.digits + " ;&<>+-.=_/å😀"
 _NAME_CHARS = _LABEL_CHARS + ":;&"
 _TEXT_CHARS = string.ascii_letters + string.digits + " =-+%#<>:;&.åØ😀日\t"
 _NUMBERS = (1, 2, 9, 10, 99, 100, 999_999_998, 999_999_999)
@@ -64,9 +64,9 @@ def designation(rng: random.Random) -> Designation:
 
 
 def terminal(rng: random.Random) -> Terminal:
-    """A terminal of a designation (possibly empty) with 1 to 3 pins."""
-    pins = tuple(_stripped(rng, _PIN_CHARS) for _ in range(rng.randint(1, 3)))
-    return Terminal(designation(rng), pins)
+    """A terminal of a designation (possibly empty) with 1 to 3 markings."""
+    markings = tuple(_stripped(rng, _MARKING_CHARS) for _ in range(rng.randint(1, 3)))
+    return Terminal(designation(rng), markings)
 
 
 def signal(rng: random.Random) -> Signal:

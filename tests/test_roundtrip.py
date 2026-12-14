@@ -37,7 +37,7 @@ def test_generator_reaches_every_kind(values):
 
 
 def test_generator_reaches_every_level_and_text_shape(values):
-    """R1: the draw holds every aspect, label shape, number boundary, pin and name sign."""
+    """R1: the draw holds every aspect, label shape, number boundary, marking and name sign."""
     inner = [v.of for v in values if isinstance(v, (Terminal, Signal)) and v.of is not None]
     levels = [
         lv for d in [v for v in values if isinstance(v, Designation)] + inner for lv in d.levels
@@ -49,7 +49,10 @@ def test_generator_reaches_every_level_and_text_shape(values):
     assert any(lv.number == 999_999_999 for lv in levels)
     assert any(lv.number == 1 for lv in levels)
     assert any(
-        any(c in p for c in ";&<>+-.=") for v in values if isinstance(v, Terminal) for p in v.pins
+        any(c in p for c in ";&<>+-.=")
+        for v in values
+        if isinstance(v, Terminal)
+        for p in v.markings
     )
     assert any(any(c in s.name for c in ":;&") for s in signals)
 

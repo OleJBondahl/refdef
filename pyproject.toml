@@ -126,7 +126,7 @@ ignore_names = [
     "FREE_LABEL",
     "BAD_LABEL",
     "DOT_LEVEL",
-    "EMPTY_PIN",
+    "EMPTY_MARKING",
     "EMPTY_NAME",
     "UNSUPPORTED_SUFFIX",
     "NOT_ADDRESS",
@@ -162,7 +162,7 @@ ignore_names = [
 
 [tool.family]
 doors = ["refdef", "refdef.plc"]
-str_allowlist = ["code", "label", "top", "pins", "name", "title", "version", "subject", "message"]
+str_allowlist = ["code", "label", "top", "markings", "name", "title", "version", "subject", "message"]
 boundary_names = ["rating", "voltage", "svg", "x", "y", "page", "marking", "role", "kind", "potential"]
 numeric_classes = []
 review_paths = ["DESIGN.md", "RULES.md", "docs/api-snapshot.txt", "src/refdef/tables/", "tests/corpus/"]

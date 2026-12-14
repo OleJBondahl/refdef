@@ -1,4 +1,4 @@
-"""R4: `parse` reports empty_pin for a hostile string."""
+"""R4: `parse` reports empty_marking for a hostile string."""
 
 from refdef import Aspect, Issue, parse
 

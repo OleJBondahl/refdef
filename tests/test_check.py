@@ -39,7 +39,7 @@ def test_r6_issue_code_members():
         "FREE_LABEL",
         "BAD_LABEL",
         "DOT_LEVEL",
-        "EMPTY_PIN",
+        "EMPTY_MARKING",
         "EMPTY_NAME",
         "UNSUPPORTED_SUFFIX",
         "NOT_ADDRESS",

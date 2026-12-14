@@ -34,7 +34,7 @@ symdef draws a thing, elecdef says what it is, refdef says what it is called; an
 
 **Sorting.** `natural_key(text, case_sensitive=True)` orders digit runs by value and text runs as text, numbers first, with the raw text as the last tie-break (`X01` before `X1`). `sort_key(d, aspects=, case_sensitive=True)` is one pair per level, aspect rank then the natural key of the level text; `aspects` is a required keyword, since the order of aspects is the caller's convention, and an unlisted aspect ranks after the listed ones.
 
-**Terminals and signals.** `Terminal(of, pins)` prints `-K1:13`, `-X1:L1:1`, `-A2:J7:3`, `-X1:OUT1-`; a pin is stripped, non-empty text without `:` (so `+`, `-`, `;`, `<` and inner spaces are allowed, and every pin reads back), kept verbatim, and its meaning is an `elecdef` fact. `Signal(of, name)` prints `;NAME` or `-K1;NAME`; the name is stripped, non-empty, free text, and `of` is `None` or a designation with a level or a top (an empty designation is refused). Both have `relative_to`. refdef never reads inside a pin or a name. Wires and cables need no type of their own: `-W25`, `=FIRE-W25`, a core as a sub-level.
+**Terminals and signals.** `Terminal(of, markings)` prints `-K1:13`, `-X1:L1:1`, `-A2:J7:3`, `-X1:OUT1-`; a marking is stripped, non-empty text without `:` (so `+`, `-`, `;`, `<` and inner spaces are allowed, and every marking reads back), kept verbatim, and its meaning is an `elecdef` fact. `Signal(of, name)` prints `;NAME` or `-K1;NAME`; the name is stripped, non-empty, free text, and `of` is `None` or a designation with a level or a top (an empty designation is refused). Both have `relative_to`. refdef never reads inside a marking or a name. Wires and cables need no type of their own: `-W25`, `=FIRE-W25`, a core as a sub-level.
 
 **PLC.** `refdef.plc` holds the direct-address form common to PLC programming languages: `Address(memory, size, path)` for `%IX0.0`, `%QW4`, `%M10.3` and the incomplete `%I*`, with `as_bit()` normalising `%Q7.5` to `%QX7.5`, and `parse_address(text)`. A channel tag such as `-KE1:DI03` is a `Terminal`; `ChannelTag(terminal, address)` pairs it with an optional address (named so it does not collide with `elecdef`'s channel). Vendor address dialects are separate modules, added when an application needs one.
 
@@ -60,7 +60,7 @@ Two files are written for agents (family rule F16). `llms.txt` at the docs site 
 
 ## Out of scope
 
-refdef does not hold: the meaning of a pin or terminal number, a device's recommended class code, a drawing of anything, a store of retired numbers or a numbering file, document designations and their kind codes, signal-name rules, wire-number rules, vendor PLC dialects, the three-letter class level, other code sets, translations. Each is either another library's fact or a later, reviewed addition.
+refdef does not hold: the meaning of a marking or terminal number, a device's recommended class code, a drawing of anything, a store of retired numbers or a numbering file, document designations and their kind codes, signal-name rules, wire-number rules, vendor PLC dialects, the three-letter class level, other code sets, translations. Each is either another library's fact or a later, reviewed addition.
 
 ## How it changes
 

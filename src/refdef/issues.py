@@ -22,7 +22,7 @@ class IssueCode(Enum):
     FREE_LABEL = "free_label"
     BAD_LABEL = "bad_label"
     DOT_LEVEL = "dot_level"
-    EMPTY_PIN = "empty_pin"
+    EMPTY_MARKING = "empty_marking"
     EMPTY_NAME = "empty_name"
     UNSUPPORTED_SUFFIX = "unsupported_suffix"
     NOT_ADDRESS = "not_address"
