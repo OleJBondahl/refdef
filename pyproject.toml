@@ -164,5 +164,6 @@ ignore_names = [
 doors = ["refdef", "refdef.plc"]
 str_allowlist = ["code", "label", "top", "markings", "name", "title", "version", "subject", "message"]
 boundary_names = ["rating", "voltage", "svg", "x", "y", "page", "marking", "role", "kind", "potential"]
+imports = []
 numeric_classes = []
 review_paths = ["DESIGN.md", "RULES.md", "docs/api-snapshot.txt", "src/refdef/tables/", "tests/corpus/"]
