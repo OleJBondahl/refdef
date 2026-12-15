@@ -29,10 +29,12 @@ These rules bind every implementation and every later change of refdef. The fami
 These rules bind elecdef and refdef alike, and symdef where it can (symdef has one runtime dependency, so F1 does not bind it). Both repositories carry this text verbatim in `RULES.md`,
 and `tests/test_family_rules.py` in each compares it to the other's last release.
 
-- **F1.** The library declares no runtime dependency and imports only the standard library and
-  itself; libraries of the family never import each other.
-  GATE: `tests/test_deps.py` asserts `dependencies = []` in `pyproject.toml` and walks every
-  module's imports with `ast`, allowing only `sys.stdlib_module_names` and the package.
+- **F1.** A library declares no runtime dependency except the family library its own
+  `[tool.family]` lists in `imports`, and imports only the standard library, itself and those; the
+  direction is one way: a library that lists none imports no sibling.
+  GATE: `tests/test_deps.py` asserts `dependencies` equals the exact pins of those libraries (`[]`
+  when none) and walks every module's imports with `ast`, allowing only `sys.stdlib_module_names`,
+  the package and those libraries.
 - **F2.** Every value is a frozen dataclass or an enum; the library performs no file, network,
   clock or random access.
   GATE: `tests/test_pure.py` fails a `@dataclass` without `frozen=True` and any import or name
@@ -50,7 +52,7 @@ and `tests/test_family_rules.py` in each compares it to the other's last release
 - **F5.** A fact has one home across the family: `symdef` draws, `elecdef` says what a thing is,
   `refdef` says what it is called, a consumer connects and lays out.
   GATE: `tests/test_boundary.py` fails a field or function named for another home, from a list each
-  library keeps in the test (for elecdef: `designation`, `tag`, `svg`, `x`, `y`, `page`; for refdef:
+  library keeps in the test (for elecdef: `tag`, `svg`, `x`, `y`, `page`; for refdef:
   `rating`, `voltage`, `svg`, `x`, `y`, `page`); the rest is review, because a
   duplicated meaning under a new name is invisible to a test.
 - **F6.** A caller's convention (a padding, an ordering, a default, a project class) arrives as an
@@ -95,7 +97,7 @@ and `tests/test_family_rules.py` in each compares it to the other's last release
 - **F13.** A consumer's missing need is met by a reviewed surface extension, never by a
   workaround in the consumer, a private import, a copy of the rule or a consumer-specific
   default in the library.
-  GATE: `tests/test_boundary.py` fails an import or a name of another family library under `src/`, and
+  GATE: `tests/test_boundary.py` fails an import or a name of a family library that `imports` does not list under `src/`, and
   `tests/test_standalone.py` (F17) fails an application's name; the consumer side is review, because the library cannot see the
   consumer's tree.
 - **F14.** The library is MIT licensed, and the licence covers its code and its shipped tables.
