@@ -5,6 +5,8 @@ Every change to the public surface gets a line under Unreleased until the releas
 
 ## Unreleased
 
+## 0.5.0 (2026-12-15)
+
 - `Terminal.pins` is now `Terminal.markings`, and `IssueCode.EMPTY_PIN` is now `EMPTY_MARKING` (value `empty_marking`); the printed form `of:marking:marking` is unchanged.
 
 ## 0.4.0 (unreleased)
