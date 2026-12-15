@@ -186,11 +186,21 @@ def _imported_roots(tree: ast.Module) -> list[str]:
     return roots
 
 
+def family_imports(root: Path = ROOT) -> list[str]:
+    """The family libraries `[tool.family] imports` lists; none when the key is absent."""
+    return list(family_config(root).get("imports", []))
+
+
 def gate_f1(root: Path = ROOT) -> None:
-    """F1: no runtime dependency; src imports only the standard library and the package."""
+    """F1: the one-way dependency; exact pins of the listed family libraries, nothing else."""
+    imports = family_imports(root)
     deps = pyproject(root)["project"].get("dependencies")
-    assert deps == [], f"F1: [project].dependencies must be [], got {deps!r}"
-    allowed = sys.stdlib_module_names | {lib_name(root)}
+    pins = [re.fullmatch(r"([A-Za-z0-9_.-]+)==\d+\.\d+\.\d+", dep) for dep in deps or []]
+    names = sorted(m.group(1) if m else "?" for m in pins)
+    assert names == sorted(imports), (
+        f"F1: dependencies must be exact pins of {imports}, got {deps!r}"
+    )
+    allowed = sys.stdlib_module_names | {lib_name(root)} | set(imports)
     bad = [
         f"{path.relative_to(root)}: import {name}"
         for path, tree in src_trees(root)
@@ -352,8 +362,8 @@ def gate_f6_hash(root: Path = ROOT) -> None:
 
 
 def gate_f13(root: Path = ROOT) -> None:
-    """F13: src never imports or names the other library of the family."""
-    others = [n for n in FAMILY_NAMES if n != lib_name(root)]
+    """F13: src never imports or names a family library its `imports` does not list."""
+    others = [n for n in FAMILY_NAMES if n != lib_name(root) and n not in family_imports(root)]
     bad = [
         f"{where(root, path, lineno)}: {text}"
         for path, tree in src_trees(root)
