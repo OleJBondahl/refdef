@@ -57,10 +57,19 @@ def _label(
     return level
 
 
+def _free_label_action(body: str) -> str:
+    """The message for a free label: what to change so it reads as letters and a number."""
+    if " " in body:
+        return "not letters and a number; remove the space to make it a code; kept as a label"
+    if body.isalpha():
+        return "not letters and a number; add a number after the letters; kept as a label"
+    return "not letters and a number; use only letters, then a number; kept as a label"
+
+
 def _not_code(aspect: Aspect, body: str, issues: list[Issue]) -> Level | None:
     """A level for a body that `coded_split` refused: a zero or oversize number, or free text."""
     shape = _DIGITS.fullmatch(body)
-    why = (IssueCode.FREE_LABEL, "not letters and a number; kept as a label")
+    why = (IssueCode.FREE_LABEL, _free_label_action(body))
     if shape is not None and shape.group(1).strip("0"):
         why = (IssueCode.NUMBER_TOO_LARGE, "the number is over nine digits; kept as a label")
     elif shape is not None:
