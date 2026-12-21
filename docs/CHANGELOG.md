@@ -5,6 +5,8 @@ Every change to the public surface gets a line under Unreleased until the releas
 
 ## Unreleased
 
+## 0.5.2 (2026-12-21)
+
 - RULES.md F7 now allows citing an IEC Electropedia entry by its IEV number as a number only, never its definition text; the family section text changed, so the family hash test has a new value. Requires no change in callers.
 
 ## 0.5.1 (2026-12-17)
