@@ -6,7 +6,7 @@ from pathlib import Path
 
 import family
 
-FAMILY_SHA256 = "104ea236dea1db75258befecb8f90410f3e28e73314a036742a49c9a78bbf0b2"
+FAMILY_SHA256 = "68603a641d6e387c8b4c572148f351a4b942e57f590f918e85046a55a2315f2c"
 HEADING = "## Family rules"
 BULLET = re.compile(r"^- \*\*F(\d+)\.\*\*")
 

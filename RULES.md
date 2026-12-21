@@ -64,6 +64,8 @@ and `tests/test_family_rules.py` in each compares it to the other's last release
 - **F7.** No standard's wording, table or figure is used; open sources are used only with the
   credit block in `README.md`. A compatibility claim may name a standard and its number
   ("compatible with IEC 60617"); no clause, edition or content is cited.
+  An IEC Electropedia entry may be cited by its IEV number (`IEV 581-23-21`) as a number only,
+  never its definition text.
   GATE: `tests/test_wording.py` fails a standards-body abbreviation followed by digits unless its
   sentence says "compatible with", and a clause reference or an edition year (the pattern list
   lives in the test), anywhere under `src/`, `docs/`, `README.md` or `CHANGELOG.md` outside the
