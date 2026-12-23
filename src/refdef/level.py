@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 MAX_NUMBER = 999_999_999
-_NOT_IN_LABEL = frozenset("=-+%#:;&<>.")
+NOT_IN_LABEL = frozenset("=-+%#:;&<>.")
 _CODED = re.compile(r"([A-Za-z]*)([0-9]+)")
 _LETTERS = re.compile(r"[A-Z]*")
 
@@ -64,7 +64,7 @@ def _check_label(label: str) -> None:
     if label != label.strip():
         msg = "label must not have outer whitespace"
         raise TypeError(msg)
-    if _NOT_IN_LABEL & set(label):
+    if NOT_IN_LABEL & set(label):
         msg = "label must not hold any of = - + % # : ; & < > ."
         raise TypeError(msg)
     if coded_split(label) is not None:

@@ -39,6 +39,7 @@ R10. `ClassTable.version` is refdef's own line, bumps whenever the entry tuple c
 R11. `refdef.plc` holds only the direct-address form (`%` + memory area + optional size + dotted path, `*` for incomplete), with `as_bit` the one normalisation, and every vendor dialect is its own module behind its own type.
 R12. refdef never reads inside a marking or a signal name: the only operations on them are the `:` split in `parse`, the `:` join in `render` and `natural_key`.
 Aspect: enum of the seven signs (= - + % # == ++); the value is the sign.
+NOT_IN_LABEL: the frozenset of characters no label may hold.
 Level: one step in a tree (letters and a number, a number alone, or a label); a malformed shape raises TypeError.
 Designation: frozen tuple of levels and an optional top; built by the constructor and child(), no operator.
 Terminal: a designation and its markings, printed of:marking:marking; markings are opaque text.

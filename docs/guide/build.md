@@ -15,10 +15,12 @@ print(Designation((Level(L, label="ER"),) + k1.levels).only(P))   # -U1-U2-K3
 ```
 
 A level is upper-case letters with a number, a number alone, or a label. A label is never shaped
-like a code, so `K1` and `7` cannot be labels (`K0` can). A malformed call raises `TypeError`.
+like a code, so `K1` and `7` cannot be labels (`K0` can). `NOT_IN_LABEL` holds the characters no
+label may carry. A malformed call raises `TypeError`.
 
 ```python
-from refdef import Aspect, Level
+from refdef import NOT_IN_LABEL, Aspect, Level
+print("-" in NOT_IN_LABEL)                                 # True
 try:
     Level(Aspect.PRODUCT, label="K1")
 except TypeError:

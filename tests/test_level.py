@@ -2,7 +2,7 @@
 
 import pytest
 
-from refdef import Aspect, Designation, Level
+from refdef import NOT_IN_LABEL, Aspect, Designation, Level
 from refdef.level import coded_split
 
 SIGNS = {a: a.value for a in Aspect}
@@ -39,6 +39,13 @@ def test_every_constructible_level_prints(level):
         assert coded_split(level.text) is None
     else:
         assert coded_split(level.text) == (level.code, str(level.number))
+
+
+@pytest.mark.parametrize("char", sorted(NOT_IN_LABEL))
+def test_a_label_holding_a_character_of_not_in_label_is_refused(char):
+    """R2: the public set is the one a label is checked against."""
+    with pytest.raises(TypeError, match="label must not hold"):
+        Level(Aspect.PRODUCT, label=f"E{char}R")
 
 
 def test_level_text_is_label_or_code_and_number():

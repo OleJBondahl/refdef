@@ -35,6 +35,9 @@ class Level(aspect: 'Aspect', code: 'str' = '', number: 'int | None' = None, lab
 
     Letters are upper case and need a number; a label is never code-shaped. Else TypeError.
 
+NOT_IN_LABEL: frozenset
+    Build an immutable unordered collection of unique elements.
+
 NaturalKey(runs: 'tuple[tuple[Any, ...], ...]', text: 'str')
     The key `natural_key` returns: one key per digit or text run, then the raw text.
 
