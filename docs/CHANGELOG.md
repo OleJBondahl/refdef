@@ -5,6 +5,8 @@ Every change to the public surface gets a line under Unreleased until the releas
 
 ## Unreleased
 
+## 0.6.0 (2026-12-23)
+
 - Added: `NOT_IN_LABEL`, the frozenset of characters a `Level` label may not hold. Requires no change in callers.
 
 ## 0.5.2 (2026-12-21)
